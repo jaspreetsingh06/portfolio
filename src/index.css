@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #080d1a;
+  --color-card: #111933;
+  --color-ink: #e8edf7;
+  --color-muted: #94a3bd;
+  --color-line: #263250;
+  --color-accent: #7c9bff;
+  --color-violet: #a78bfa;
+  --color-mint: #5eead4;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Slow drifting colour blobs behind the page */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: float 18s ease-in-out infinite alternate;
+}
+@keyframes float {
+  to { transform: translate(70px, 50px) scale(1.15); }
+}
+
+/* Rotating gradient ring around the photo */
+@property --a {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.ring {
+  background: conic-gradient(from var(--a), #7c9bff, #a78bfa, #5eead4, #7c9bff);
+  animation: rot 6s linear infinite;
+}
+@keyframes rot {
+  to { --a: 360deg; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cursor spotlight on cards */
+.spot {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.spot:hover {
+  transform: translateY(-4px);
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(124, 155, 255, 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+.spot > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tech marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.node-on {
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 28px rgba(124, 155, 255, 0.45);
+  border-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob, .ring, .marquee, .cursor { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .spot, .spot:hover { transform: none; }
+}
